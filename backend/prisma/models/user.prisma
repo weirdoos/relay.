@@ -1,0 +1,21 @@
+model User {
+    id String @default(uuid()) @id
+    username String 
+    email String @unique
+    hashedPassword String
+    bio String? 
+    avatarUrl String? 
+
+    posts Post[]
+    comments Comment[]
+    likedComments CommentLike[]
+    likedPosts PostLike[]
+
+
+    refreshToken String?  
+
+
+
+    created_At DateTime @default(now())
+    updated_At DateTime @updatedAt
+}

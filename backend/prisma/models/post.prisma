@@ -1,0 +1,17 @@
+model Post {
+    id String @default(uuid()) @id
+    title String 
+    description String?
+    dataUrl String?
+
+    authorId String
+    author User @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+    likes PostLike[]
+    comments Comment[]
+
+
+
+    created_At DateTime @default(now())
+    updated_At DateTime @updatedAt
+}

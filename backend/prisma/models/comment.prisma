@@ -1,0 +1,12 @@
+model Comment {
+    id String @default(uuid()) @id
+    text String
+
+    authorId String
+    author User @relation(fields: [authorId], references: [id] )
+
+    postId String
+    post Post @relation(fields: [postId], references: [id] )
+
+    likes CommentLike[]
+}
