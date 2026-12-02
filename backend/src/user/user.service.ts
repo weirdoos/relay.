@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { UpdateUserDto } from './dto/update-user.dto.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { verify } from 'argon2';
 
 @Injectable()
 export class UserService {
@@ -8,7 +9,10 @@ export class UserService {
 
   async create(username: string, password: string, email: string) {
     const exist = await this.prisma.user.findUnique({ where: { email } });
-    if (exist) return NotFoundException;
+    if (exist)
+      throw new NotFoundException(
+        'Пользователь с таким почтовым адресом уже существует',
+      );
     const user = await this.prisma.user.create({
       data: {
         username: username,
@@ -20,18 +24,28 @@ export class UserService {
   }
 
   findAll() {
-    return `This action returns all user`;
+    return this.prisma.user.findMany();
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} user`;
+  async findOneLogin(email: string, password: string) {
+    const user = await await this.prisma.user.findUnique({
+      where: { email },
+    });
+    if (!user) {
+      throw new NotFoundException('Такого пользователя не существует');
+    }
+
+    return user;
   }
 
-  update(id: number, updateUserDto: UpdateUserDto) {
-    return `This action updates a #${id} user`;
+  update(id: string, dto: UpdateUserDto) {
+    return this.prisma.user.update({
+      where: { id },
+      data: dto,
+    });
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} user`;
+  remove(id: string) {
+    return this.prisma.user.delete({ where: { id } });
   }
 }

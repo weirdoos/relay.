@@ -6,7 +6,12 @@ import {
   Patch,
   Param,
   Delete,
+  Res,
+  NotFoundException,
+  UseGuards,
+  Req,
 } from '@nestjs/common';
+import type { Request, Response } from 'express';
 import { AuthService } from './auth.service.js';
 import { RegisterDto } from './dto/register.dto.js';
 import { LoginDto } from './dto/login.dto.js';
@@ -14,71 +19,40 @@ import { UserService } from '../user/user.service.js';
 import { hash } from 'argon2';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { JwtService } from '@nestjs/jwt';
+import { RefreshGuard } from '../guards/refresh.guard.js';
 
 @Controller('auth')
 export class AuthController {
-  constructor(
-    private readonly authService: AuthService,
-    private readonly userService: UserService,
-    private readonly prisma: PrismaService,
-    private readonly jwt: JwtService,
-  ) {}
+  constructor(private readonly authService: AuthService) {}
 
   @Post('register')
-  async register(@Body() dto: RegisterDto) {
-    const hashedPassword: string = await hash(dto.password);
-    const user = await this.userService.create(
-      dto.username,
-      hashedPassword,
-      dto.email,
-    );
-    const { accessToken, refreshToken } = await this.generateTokens(user.id);
-    //закинуть в кукисы рефреш
-
-    //убрать ретерн юзера
-    return { user, accessToken };
+  async register(
+    @Body() dto: RegisterDto,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    return this.authService.register(dto, res);
   }
 
   @Post('login')
-  login(@Body() dto: LoginDto) {
-    return this.authService.login(dto);
+  login(@Body() dto: LoginDto, @Res({ passthrough: true }) res: Response) {
+    return this.authService.login(dto, res);
   }
 
-  @Post()
-  async logout() {
-    return 'fgddsgf';
+  @Post('logout')
+  @UseGuards(RefreshGuard)
+  async logout(@Res({ passthrough: true }) res: Response, @Req() req: Request) {
+    if (!req.user) {
+      throw new NotFoundException('Пользователь не найден');
+    }
+    return this.authService.logout(res, req);
   }
 
-  async generateTokens(userId: string) {
-    const payload = {
-      sub: userId,
-    };
-
-    const accessToken = await this.jwt.signAsync(payload, {
-      secret: process.env.JWT_ACCESS_SECRET,
-      expiresIn: '15m',
-    });
-
-    const refreshToken = await this.jwt.signAsync(payload, {
-      secret: process.env.JWT_REFRESH_SECRET,
-      expiresIn: '30d',
-    });
-
-    return {
-      accessToken,
-      refreshToken,
-    };
-  }
-
-  async updateRefresToken(userId: string, refreshToken: string) {
-    const hashedRefreshToken = await hash(refreshToken);
-    await this.prisma.user.update({
-      where: {
-        id: userId,
-      },
-      data: {
-        refreshToken: hashedRefreshToken,
-      },
-    });
+  @Post('refresh')
+  @UseGuards(RefreshGuard)
+  async refresh(
+    @Req() req: Request,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    return this.authService.refresh(req, res);
   }
 }
