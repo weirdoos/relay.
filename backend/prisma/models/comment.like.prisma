@@ -6,4 +6,6 @@ model CommentLike {
 
     commentId String
     comment Comment @relation(fields:[commentId], references: [id], onDelete: Cascade)
+
+    @@unique([userId, postId])
 }

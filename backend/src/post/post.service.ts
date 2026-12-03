@@ -21,12 +21,21 @@ export class PostService {
   async findAll(userId: string) {
     return await this.prisma.post.findMany({
       where: { authorId: userId },
-      include: { comments: true },
+      include: {
+        comments: { include: { author: { select: { username: true } } } },
+        _count: { select: { comments: true, likes: true } },
+      },
     });
   }
 
   async findOne(id: string) {
-    return await this.prisma.post.findUnique({ where: { id } });
+    return await this.prisma.post.findUnique({
+      where: { id },
+      include: {
+        comments: { include: { author: { select: { username: true } } } },
+        _count: { select: { comments: true, likes: true } },
+      },
+    });
   }
 
   async update(id: string, updatePostDto: UpdatePostDto, userId: string) {

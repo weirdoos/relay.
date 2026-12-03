@@ -35,7 +35,7 @@ export class AuthService {
   }
 
   async login(dto: LoginDto, res: Response) {
-    const user = await this.userService.findOneLogin(dto.email, dto.password);
+    const user = await this.userService.findByEmail(dto.email, dto.password);
 
     const verification = await verify(user.hashedPassword, dto.password).catch(
       () => {
@@ -51,9 +51,7 @@ export class AuthService {
   }
 
   async logout(res: Response, req: Request) {
-    res.clearCookie('refreshToken', {
-      sameSite: 'lax',
-    });
+    res.clearCookie('refreshToken');
 
     await this.prisma.user.update({
       where: {

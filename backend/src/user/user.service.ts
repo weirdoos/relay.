@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { UpdateUserDto } from './dto/update-user.dto.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { verify } from 'argon2';
@@ -27,7 +31,7 @@ export class UserService {
     return this.prisma.user.findMany();
   }
 
-  async findOneLogin(email: string, password: string) {
+  async findByEmail(email: string, password: string) {
     const user = await await this.prisma.user.findUnique({
       where: { email },
     });
@@ -38,14 +42,47 @@ export class UserService {
     return user;
   }
 
-  update(id: string, dto: UpdateUserDto) {
-    return this.prisma.user.update({
+  async findById(id: string) {
+    const user = await this.prisma.user.findUnique({ where: { id } });
+    if (!user) {
+      throw new NotFoundException('Такого пользователя не существует');
+    }
+
+    const { hashedPassword, ...userWithoutPassword } = user;
+    return userWithoutPassword;
+  }
+
+  async update(id: string, dto: UpdateUserDto, userId: string) {
+    const user = await this.prisma.user.findUnique({ where: { id: userId } });
+    if (!user) {
+      throw new NotFoundException('Пользователь не найден');
+    }
+
+    if (user.id !== userId) {
+      throw new UnauthorizedException(
+        'Вы не можете редактировать чужой профиль',
+      );
+    }
+
+    const updatedUser = await this.prisma.user.update({
       where: { id },
       data: dto,
     });
+    const { hashedPassword, refreshToken, ...userWithoutPassword } =
+      updatedUser;
+    return userWithoutPassword;
   }
 
-  remove(id: string) {
-    return this.prisma.user.delete({ where: { id } });
+  async remove(id: string, userId: string) {
+    const user = await this.prisma.user.findUnique({ where: { id: userId } });
+    if (!user) {
+      throw new NotFoundException('Пользователь не найден');
+    }
+
+    if (user.id !== userId) {
+      throw new UnauthorizedException('Вы не можете удалить чужой профиль');
+    }
+    await this.prisma.user.delete({ where: { id } });
+    return { message: 'Пользователь успешно удален' };
   }
 }

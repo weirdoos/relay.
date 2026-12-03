@@ -9,5 +9,6 @@ import { AccessGuard } from '../guards/access.guard.js';
   imports: [PrismaModule],
   controllers: [PostController],
   providers: [PostService, AccessStrategy, AccessGuard],
+  exports: [PostService],
 })
 export class PostModule {}

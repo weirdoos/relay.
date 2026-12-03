@@ -25,19 +25,19 @@ export class PostController {
     return this.postService.create(createPostDto, req.user!.userId);
   }
 
-  @Get('all-by-id')
-  findAll(@Param(':id') id: string) {
+  @Get('all-by-id/:id')
+  findAll(@Param('id') id: string) {
     return this.postService.findAll(id);
   }
 
-  @Get('one-by-id')
-  findOne(@Param(':postid') postId: string) {
+  @Get('one-by-id/:postid')
+  findOne(@Param('postid') postId: string) {
     return this.postService.findOne(postId);
   }
 
-  @Patch('patch')
+  @Patch('patch/:id')
   update(
-    @Param(':id') id: string,
+    @Param('id') id: string,
     @Body() updatePostDto: UpdatePostDto,
     @Req() req: Request,
   ) {

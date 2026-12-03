@@ -6,4 +6,6 @@ model PostLike {
 
     postId String
     post Post @relation(fields:[postId], references: [id], onDelete: Cascade)
+
+    @@unique([userId, postId])
 }
