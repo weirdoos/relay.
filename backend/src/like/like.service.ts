@@ -8,22 +8,37 @@ export class LikeService {
     const exist = await this.prisma.postLike.findUnique({
       where: { userId_postId: { userId: userId, postId: postId } },
     });
-    const like = await this.prisma.postLike.create({
+    if (exist) {
+      await this.prisma.postLike.delete({
+        where: { userId_postId: { userId, postId } },
+      });
+      return false;
+    }
+    await this.prisma.postLike.create({
       data: {
-        userId: userId,
-        postId: postId,
+        userId,
+        postId,
       },
     });
-    return like;
+    return true;
   }
 
   async toggleCommentLike(userId: string, commentId: string) {
-    const like = await this.prisma.commentLike.create({
+    const exist = await this.prisma.commentLike.findUnique({
+      where: { userId_commentId: { userId, commentId } },
+    });
+    if (exist) {
+      await this.prisma.commentLike.delete({
+        where: { userId_commentId: { userId, commentId } },
+      });
+      return false;
+    }
+    await this.prisma.commentLike.create({
       data: {
-        userId: userId,
-        commentId: commentId,
+        userId,
+        commentId,
       },
     });
-    return like;
+    return true;
   }
 }

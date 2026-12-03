@@ -19,15 +19,15 @@ export class LikeController {
   constructor(private readonly likeService: LikeService) {}
 
   @Post('post-like/:postId')
-  createPostLike(@Req() req: Request, @Param('postId') postId: string) {
+  togglePostLike(@Req() req: Request, @Param('postId') postId: string) {
     return this.likeService.togglePostLike(req.user!.userId, postId);
   }
 
   @Post('comment-like/:commentId')
-  createCommentLike(
+  toggleCommentLike(
     @Req() req: Request,
     @Param('commentId') commentId: string,
   ) {
-    return this.likeService.createCommentLike(req.user!.userId, commentId);
+    return this.likeService.toggleCommentLike(req.user!.userId, commentId);
   }
 }
