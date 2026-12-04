@@ -31,7 +31,7 @@ export class AuthService {
 
     await this.setRefreshTokenCookie(user.id, refreshToken);
 
-    return { user, accessToken };
+    return { accessToken };
   }
 
   async login(dto: LoginDto, res: Response) {

@@ -14,6 +14,13 @@ import { RegisterDto } from './dto/register.dto.js';
 import { LoginDto } from './dto/login.dto.js';
 import { RefreshGuard } from '../guards/refresh.guard.js';
 import { Throttle } from '@nestjs/throttler';
+import {
+  ApiBadRequestResponse,
+  ApiBody,
+  ApiConflictResponse,
+  ApiCreatedResponse,
+  ApiOperation,
+} from '@nestjs/swagger';
 
 @Controller('auth')
 export class AuthController {
@@ -26,6 +33,23 @@ export class AuthController {
     },
   })
   @Post('register')
+  @HttpCode(201)
+  @ApiOperation({ summary: 'Регистрация нового пользователя' })
+  @ApiBody({ type: RegisterDto })
+  @ApiCreatedResponse({
+    description: 'Пользователь успешно зарегистрирован',
+    schema: {
+      example: {
+        accessToken: 'eyJhbGciOiJIUzI1NiIs...',
+      },
+    },
+  })
+  @ApiBadRequestResponse({
+    description: 'Некорректные данные регистрации',
+  })
+  @ApiConflictResponse({
+    description: 'Пользователь с таким email или username уже существует',
+  })
   async register(
     @Body() dto: RegisterDto,
     @Res({ passthrough: true }) res: Response,
@@ -42,6 +66,22 @@ export class AuthController {
     },
   })
   @Post('login')
+  @ApiOperation({ summary: 'Вход в аккаунт' })
+  @ApiBody({ type: LoginDto })
+  @ApiCreatedResponse({
+    description: 'Успешный вход в аккаунт',
+    schema: {
+      example: {
+        accessToken: 'eyJhbGciOiJIUzI1NiIs...',
+      },
+    },
+  })
+  @ApiBadRequestResponse({
+    description: 'Некорректные данные входа',
+  })
+  @ApiConflictResponse({
+    description: 'Пароль или почта не совпадают',
+  })
   @HttpCode(200)
   login(@Body() dto: LoginDto, @Res({ passthrough: true }) res: Response) {
     return this.authService.login(dto, res);
@@ -67,6 +107,14 @@ export class AuthController {
     },
   })
   @Post('refresh')
+  @ApiCreatedResponse({
+    description: 'Токены успешно обновлены',
+    schema: {
+      example: {
+        accessToken: 'eyJhbGciOiJIUzI1NiIs... / рефреш добавлен в куки',
+      },
+    },
+  })
   @UseGuards(RefreshGuard)
   async refresh(
     @Req() req: Request,

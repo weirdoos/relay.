@@ -15,6 +15,7 @@ import { PrismaService } from '../prisma/prisma.service.js';
 import type { Request } from 'express';
 import { AccessGuard } from '../guards/access.guard.js';
 import { AuthService } from '../auth/auth.service.js';
+import { ApiOkResponse } from '@nestjs/swagger';
 
 @Controller('user')
 @UseGuards(AccessGuard)
@@ -22,10 +23,23 @@ export class UserController {
   constructor(
     private readonly userService: UserService,
     private readonly authService: AuthService,
-    private readonly prisma: PrismaService,
   ) {}
 
   @Patch('update/:id')
+  @ApiOkResponse({
+    description: 'Данные успешно обновлены',
+    schema: {
+      example: {
+        id: '1hfewi-1298fh...',
+        email: 'user@example.com',
+        username: 'user',
+        bio: 'bio',
+        avatarUrl: 'url',
+        created_At: 'date',
+        updated_At: 'date',
+      },
+    },
+  })
   @HttpCode(200)
   update(
     @Param('id') id: string,
@@ -37,12 +51,29 @@ export class UserController {
 
   @Get('by-id/:id')
   @HttpCode(200)
+  @ApiOkResponse({
+    description: 'Данные о пользователе',
+    schema: {
+      example: {
+        id: '1hfewi-1298fh...',
+        email: 'user@example.com',
+        username: 'user',
+        bio: 'bio',
+        avatarUrl: 'url',
+        created_At: 'date',
+        updated_At: 'date',
+      },
+    },
+  })
   findById(@Param('id') id: string) {
     return this.userService.findById(id);
   }
 
   @Delete('delete/:id')
   @HttpCode(200)
+  @ApiOkResponse({
+    description: 'Пользователь успешно удален',
+  })
   async remove(@Param('id') id: string, @Req() req: Request) {
     await this.userService.remove(id, req.user!.userId);
     return this.authService.logout(req.res!, req);

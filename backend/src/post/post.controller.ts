@@ -15,6 +15,13 @@ import { CreatePostDto } from './dto/create-post.dto.js';
 import { UpdatePostDto } from './dto/update-post.dto.js';
 import type { Request } from 'express';
 import { AccessGuard } from '../guards/access.guard.js';
+import {
+  ApiBadRequestResponse,
+  ApiBody,
+  ApiConflictResponse,
+  ApiCreatedResponse,
+  ApiOperation,
+} from '@nestjs/swagger';
 
 @Controller('post')
 @UseGuards(AccessGuard)
@@ -23,6 +30,13 @@ export class PostController {
 
   @Post('create')
   @HttpCode(201)
+  @ApiOperation({ summary: 'Создание нового поста' })
+  @ApiCreatedResponse({
+    description: 'Пост успешно создан',
+  })
+  @ApiBadRequestResponse({
+    description: 'Некорректные данные для создания поста',
+  })
   create(@Body() createPostDto: CreatePostDto, @Req() req: Request) {
     return this.postService.create(createPostDto, req.user!.userId);
   }
