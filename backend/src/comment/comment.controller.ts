@@ -3,6 +3,7 @@ import {
   Controller,
   Delete,
   Get,
+  HttpCode,
   Param,
   Patch,
   Post,
@@ -20,6 +21,7 @@ export class CommentController {
   constructor(private readonly commentService: CommentService) {}
 
   @Post('create/:postId')
+  @HttpCode(201)
   createComment(
     @Body() dto: CommentDto,
     @Req() req: Request,
@@ -29,6 +31,7 @@ export class CommentController {
   }
 
   @Patch('update/:commentId')
+  @HttpCode(200)
   updateComment(
     @Param('commentId') id: string,
     @Body() dto: CommentDto,
@@ -38,11 +41,13 @@ export class CommentController {
   }
 
   @Get('by-post-id/:postId')
+  @HttpCode(200)
   findAllComments(@Param('postId') postId: string) {
     return this.commentService.findAllComments(postId);
   }
 
   @Delete('delete/:commentId')
+  @HttpCode(200)
   deleteComment(@Param('commentId') id: string, @Req() req: Request) {
     return this.commentService.deleteComment(id, req.user!.userId);
   }

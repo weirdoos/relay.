@@ -1,4 +1,3 @@
-import { PartialType } from '@nestjs/mapped-types';
 import { IsOptional, IsString, IsUrl, Length } from 'class-validator';
 
 export class UpdateUserDto {

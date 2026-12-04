@@ -1,15 +1,13 @@
 import {
   Controller,
   Get,
-  Post,
   Body,
   Patch,
   Param,
   Delete,
   Req,
   UseGuards,
-  Inject,
-  forwardRef,
+  HttpCode,
 } from '@nestjs/common';
 import { UserService } from './user.service.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
@@ -28,6 +26,7 @@ export class UserController {
   ) {}
 
   @Patch('update/:id')
+  @HttpCode(200)
   update(
     @Param('id') id: string,
     @Body() updateUserDto: UpdateUserDto,
@@ -37,11 +36,13 @@ export class UserController {
   }
 
   @Get('by-id/:id')
+  @HttpCode(200)
   findById(@Param('id') id: string) {
     return this.userService.findById(id);
   }
 
   @Delete('delete/:id')
+  @HttpCode(200)
   async remove(@Param('id') id: string, @Req() req: Request) {
     await this.userService.remove(id, req.user!.userId);
     return this.authService.logout(req.res!, req);

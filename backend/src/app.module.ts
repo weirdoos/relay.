@@ -8,12 +8,22 @@ import { UserModule } from './user/user.module.js';
 import { PostModule } from './post/post.module.js';
 import { CommentModule } from './comment/comment.module.js';
 import { LikeModule } from './like/like.module.js';
+import { ThrottlerModule } from '@nestjs/throttler';
+import { APP_GUARD } from '@nestjs/core';
+import { CustomThrottlerGuard } from './guards/throttler.guard.js';
 
 @Module({
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
     }),
+    ThrottlerModule.forRoot([
+      {
+        name: 'default',
+        ttl: 60000,
+        limit: 60,
+      },
+    ]),
     PrismaModule,
     AuthModule,
     UserModule,
@@ -22,6 +32,12 @@ import { LikeModule } from './like/like.module.js';
     LikeModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [
+    AppService,
+    {
+      provide: APP_GUARD,
+      useClass: CustomThrottlerGuard,
+    },
+  ],
 })
 export class AppModule {}
