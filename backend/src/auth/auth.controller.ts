@@ -19,6 +19,7 @@ import {
   ApiBody,
   ApiConflictResponse,
   ApiCreatedResponse,
+  ApiOkResponse,
   ApiOperation,
 } from '@nestjs/swagger';
 
@@ -68,7 +69,7 @@ export class AuthController {
   @Post('login')
   @ApiOperation({ summary: 'Вход в аккаунт' })
   @ApiBody({ type: LoginDto })
-  @ApiCreatedResponse({
+  @ApiOkResponse({
     description: 'Успешный вход в аккаунт',
     schema: {
       example: {
@@ -90,6 +91,10 @@ export class AuthController {
   //////////////////////////////////////////////////////
 
   @Post('logout')
+  @ApiOperation({ summary: 'Выход из аккаунта' })
+  @ApiOkResponse({
+    description: 'Вы успешно вышли из аккаунта',
+  })
   @UseGuards(RefreshGuard)
   async logout(@Res({ passthrough: true }) res: Response, @Req() req: Request) {
     if (!req.user) {
@@ -115,6 +120,7 @@ export class AuthController {
       },
     },
   })
+  @ApiOperation({ summary: 'Обновление токенов' })
   @UseGuards(RefreshGuard)
   async refresh(
     @Req() req: Request,

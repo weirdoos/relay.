@@ -15,7 +15,12 @@ import { PrismaService } from '../prisma/prisma.service.js';
 import type { Request } from 'express';
 import { AccessGuard } from '../guards/access.guard.js';
 import { AuthService } from '../auth/auth.service.js';
-import { ApiOkResponse } from '@nestjs/swagger';
+import {
+  ApiBadRequestResponse,
+  ApiOkResponse,
+  ApiOperation,
+  ApiProperty,
+} from '@nestjs/swagger';
 
 @Controller('user')
 @UseGuards(AccessGuard)
@@ -40,6 +45,10 @@ export class UserController {
       },
     },
   })
+  @ApiOperation({ summary: 'Изменение данных пользователя' })
+  @ApiBadRequestResponse({
+    description: 'Некорректные данные для изменения данных пользователя',
+  })
   @HttpCode(200)
   update(
     @Param('id') id: string,
@@ -51,6 +60,10 @@ export class UserController {
 
   @Get('by-id/:id')
   @HttpCode(200)
+  @ApiOperation({ summary: 'Получение данных пользователя' })
+  @ApiBadRequestResponse({
+    description: 'Некорректные данные для получения данных пользователя',
+  })
   @ApiOkResponse({
     description: 'Данные о пользователе',
     schema: {
@@ -73,6 +86,10 @@ export class UserController {
   @HttpCode(200)
   @ApiOkResponse({
     description: 'Пользователь успешно удален',
+  })
+  @ApiOperation({ summary: 'удаление данных пользователя' })
+  @ApiBadRequestResponse({
+    description: 'Некорректные данные для удаления данных пользователя',
   })
   async remove(@Param('id') id: string, @Req() req: Request) {
     await this.userService.remove(id, req.user!.userId);
