@@ -30,6 +30,7 @@ export class AuthService {
     const { accessToken, refreshToken } = await this.generateTokens(user.id);
 
     await this.setRefreshTokenCookie(user.id, refreshToken);
+    await this.setCookie(res, refreshToken);
 
     return { accessToken };
   }

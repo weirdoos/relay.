@@ -21,7 +21,7 @@ import { CustomThrottlerGuard } from './guards/throttler.guard.js';
       {
         name: 'default',
         ttl: 60000,
-        limit: 60,
+        limit: 800,
       },
     ]),
     PrismaModule,

@@ -1,5 +1,24 @@
+import { useEffect } from "react";
+import { useAuth } from "../../context/userContext";
+import { ApiClient } from "../../Features/api/app.api";
+
 const FeedPage = () => {
-  return <div>FeedPage</div>;
+  const { accessToken, setUser, user, isLoading } = useAuth();
+  async function getMe() {
+    const response = await ApiClient.get("/user/me");
+    setUser(response.data);
+  }
+
+  if (isLoading === true) return <h1 className="loading">Загрузка...</h1>;
+
+  useEffect(() => {
+    getMe();
+  }, []);
+  return (
+    <div>
+      FeedPage {accessToken} {user?.username}
+    </div>
+  );
 };
 
 export default FeedPage;

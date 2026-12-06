@@ -30,6 +30,11 @@ export class UserController {
     private readonly authService: AuthService,
   ) {}
 
+  @Get('me')
+  getMe(@Req() req: Request) {
+    return this.userService.getMe(req.user!.userId);
+  }
+
   @Patch('update/:id')
   @ApiOkResponse({
     description: 'Данные успешно обновлены',

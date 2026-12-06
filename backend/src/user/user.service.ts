@@ -47,7 +47,7 @@ export class UserService {
       throw new NotFoundException('Такого пользователя не существует');
     }
 
-    const { hashedPassword, ...userWithoutPassword } = user;
+    const { hashedPassword, refreshToken, ...userWithoutPassword } = user;
     return userWithoutPassword;
   }
 
@@ -83,5 +83,17 @@ export class UserService {
     }
     await this.prisma.user.delete({ where: { id } });
     return { message: 'Пользователь успешно удален' };
+  }
+
+  async getMe(userId: string) {
+    const user = await this.prisma.user.findUnique({
+      where: {
+        id: userId,
+      },
+    });
+    if (!user) throw new NotFoundException('Такого пользователя не существует');
+
+    const { hashedPassword, refreshToken, ...userWithoutPassword } = user;
+    return userWithoutPassword;
   }
 }
