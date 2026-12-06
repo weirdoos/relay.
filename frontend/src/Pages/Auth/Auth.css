@@ -1,0 +1,126 @@
+.bg {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.registrationForm {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  height: 90%;
+  width: 30%;
+  border: 1px solid;
+  border-color: var(--border-primary);
+  border-radius: 20px;
+  background-color: transparent;
+  padding: var(--paddings);
+  gap: var(--paddings);
+}
+.header {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  gap: var(--paddings);
+}
+
+.logo {
+  width: 60px;
+}
+
+.logoName {
+  display: flex;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+}
+
+form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.formInput {
+  display: flex;
+  flex-direction: column;
+  gap: var(--paddings);
+  width: 100%;
+}
+
+.welcome {
+  display: flex;
+  justify-content: center;
+}
+
+.input {
+  width: 100%;
+  padding: var(--paddings);
+  border-radius: 15px;
+  border: 1px solid;
+  border-color: var(--border-primary);
+  font-size: 18px;
+  background-color: transparent;
+}
+
+.showPassword {
+  width: 40%;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.error {
+  color: var(--color-error);
+}
+
+.formButtons {
+  width: 100%;
+  padding: var(--paddings) 0px;
+}
+
+.formButtons button {
+  width: 100%;
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  padding: var(--paddings);
+  border-radius: 15px;
+  border: 1px transparent;
+  font-size: 18px;
+  font-weight: 700;
+  transition: all var(--transition-fast);
+
+  &:hover {
+    color: var(--text-primary);
+    background-color: transparent;
+    border: 1px solid;
+    border-color: var(--text-primary);
+  }
+}
+
+.back {
+  background-color: transparent;
+  padding: 10px;
+  border: 1px solid;
+  border-color: var(--border-primary);
+  border-radius: 10px;
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  transition: all var(--transition-fast);
+
+  &:hover {
+    color: var(--text-primary);
+    background-color: transparent;
+    border: 1px solid;
+    border-color: var(--text-primary);
+  }
+}
+
+.formPolitic {
+  font-weight: 100;
+  color: var(--text-secondary);
+}
