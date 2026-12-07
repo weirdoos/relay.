@@ -6,6 +6,8 @@
 }
 
 .registrationForm {
+  min-width: 400px;
+
   position: relative;
   display: flex;
   flex-direction: column;
@@ -40,6 +42,13 @@
 
 form {
   width: 100%;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.form {
   display: flex;
   flex-direction: column;
   justify-content: space-between;

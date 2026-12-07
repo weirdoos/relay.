@@ -1,0 +1,64 @@
+.app-layout {
+  width: 100%;
+  min-height: 100vh;
+  padding: 20px 100px 20px 300px;
+  overflow-wrap: anywhere;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  left: 20px;
+  top: 30%;
+  gap: 10px;
+  padding: 5px;
+  border-radius: 30px;
+  background: rgba(35, 35, 35, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  z-index: 1000;
+}
+
+@media (max-width: 1020px) {
+  .app-layout {
+    padding: 20px 40px 20px 40px;
+  }
+
+  .sidebar {
+    display: flex;
+    flex-direction: row;
+    position: fixed;
+
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    top: auto;
+
+    left: 50%;
+    transform: translateX(-50%);
+
+    align-items: center;
+    justify-content: space-around;
+    gap: 24px;
+
+    padding: 14px 22px;
+
+    border-radius: 50px;
+
+    background: rgba(35, 35, 35, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    z-index: 1000;
+  }
+}
+
+@media (max-width: 600px) {
+  .app-layout {
+    padding: 20px;
+  }
+}

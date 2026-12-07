@@ -17,6 +17,9 @@ export interface AuthContextType {
   isLoading: boolean;
   setIsLoading: React.Dispatch<React.SetStateAction<boolean>>;
   isLogged: boolean | null;
+  logoutHandle: () => Promise<void>;
+  registrationHandle: (data: RegistrationForm) => Promise<boolean | null>;
+  loginHandle: (data: LoginForm) => Promise<boolean | null>;
 }
 
 export interface User {

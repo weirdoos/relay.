@@ -1,23 +1,18 @@
-import { useEffect } from "react";
+import WhatsNew from "../../Components/Header/WhatsNew";
 import { useAuth } from "../../context/userContext";
-import { ApiClient } from "../../Features/api/app.api";
+import "./FeedPage.css";
 
 const FeedPage = () => {
-  const { accessToken, setUser, user, isLoading } = useAuth();
-  async function getMe() {
-    const response = await ApiClient.get("/user/me");
-    setUser(response.data);
-  }
+  const { user } = useAuth();
 
-  useEffect(() => {
-    getMe();
-  }, []);
-  if (isLoading === true) {
-    return <h1 className="loading">Загрузка...</h1>;
-  }
   return (
-    <div>
-      FeedPage {accessToken} {user?.username}
+    <div className="feedContainer">
+      <div className="mainSectionFeedPage">
+        <WhatsNew />
+        {user?.email}
+      </div>
+
+      <div className="secondarySectionFeedPage">sdfsdf</div>
     </div>
   );
 };

@@ -1,0 +1,13 @@
+.feedContainer {
+  display: flex;
+}
+
+.mainSectionFeedPage {
+  width: 65%;
+  padding: 0px 20px;
+}
+
+.secondarySectionFeedPage {
+  width: 35%;
+  padding: 0px 20px;
+}

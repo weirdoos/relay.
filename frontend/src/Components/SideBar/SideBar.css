@@ -1,0 +1,50 @@
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 50px;
+  height: 50px;
+
+  border-radius: 50%;
+  transition: var(--transition-fast);
+}
+
+.link:hover {
+  background-color: var(--bg-hover);
+  transform: scale(110%);
+}
+
+.link.active {
+  background-color: var(--bg-hover);
+}
+
+.icon {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  padding: 5px;
+}
+
+#createBtn {
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  font-weight: 900;
+  font-size: large;
+  transform: scale(120%);
+  border: none;
+  border-radius: 50%;
+  transition: var(--transition-fast);
+  &:hover {
+    transform: scale(130%);
+  }
+}
+
+.btn {
+  transition: var(--transition-fast);
+  border-radius: 50%;
+  &:hover {
+    background-color: var(--bg-hover);
+    transform: scale(110%);
+  }
+}

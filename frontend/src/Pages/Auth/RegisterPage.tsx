@@ -3,13 +3,12 @@ import { Link, useNavigate } from "react-router-dom";
 import "./Auth.css";
 import { useState } from "react";
 import type { RegistrationForm } from "../../types/Auth.types";
-import { registration } from "../../Features/auth/registration";
 import { useAuth } from "../../context/userContext";
 
 const RegisterPage = () => {
   const [showPassword, setShowPassword] = useState(false);
   //const [isAcceptedCookie, setIsAcceptedCookie] = useState(false);
-  const { accessToken, setAccessToken } = useAuth();
+  const { registrationHandle } = useAuth();
   const navigate = useNavigate();
 
   const {
@@ -19,13 +18,9 @@ const RegisterPage = () => {
   } = useForm<RegistrationForm>();
 
   async function onSubmit(data: RegistrationForm) {
-    const response = await registration(data);
-    setAccessToken(response.accessToken);
-    console.log(accessToken);
-    if (response.data !== null) {
+    const response = await registrationHandle(data);
+    if (response === true) {
       navigate("/feed");
-    } else {
-      throw new Error("Что-то пошло не так");
     }
   }
 
@@ -48,60 +43,65 @@ const RegisterPage = () => {
             Уже есть аккаунт? <Link to="/login">Войти</Link>
           </p>
         </header>
-        <form onSubmit={handleSubmit(onSubmit)}>
-          <div className="formInput">
-            <input
-              className="input"
-              {...register("username", {
-                required: "Имя не может быть пустым",
-              })}
-              placeholder="username..."
-            />
-            <input
-              className="input"
-              {...register("email", {
-                required: "Почта не может быть пустой",
-              })}
-              placeholder="email..."
-            />
-            <input
-              type={showPassword ? "text" : "password"}
-              className="input password"
-              {...register("password", {
-                required: "Пароль не может быть пустой",
-                minLength: {
-                  value: 8,
-                  message: "Пароль должен быть больше 8-ми символов",
-                },
-              })}
-              placeholder="password..."
-            />
+        <form className="form" onSubmit={handleSubmit(onSubmit)}>
+          <div className="top">
+            <div className="formInput">
+              <input
+                className="input"
+                {...register("username", {
+                  required: "Имя не может быть пустым",
+                })}
+                placeholder="username..."
+              />
+              <input
+                className="input"
+                {...register("email", {
+                  required: "Почта не может быть пустой",
+                })}
+                placeholder="email..."
+              />
+              <input
+                type={showPassword ? "text" : "password"}
+                className="input password"
+                {...register("password", {
+                  required: "Пароль не может быть пустой",
+                  minLength: {
+                    value: 8,
+                    message: "Пароль должен быть больше 8-ми символов",
+                  },
+                })}
+                placeholder="password..."
+              />
 
-            <p
-              className="showPassword"
-              onClick={() => setShowPassword((prev) => !prev)}
-            >
-              {showPassword ? "Скрыть пароль" : "Показать пароль"}
-            </p>
-          </div>
-          <div className="formErrors">
-            {errors.username && (
-              <p className="error">{errors.username.message}</p>
-            )}
-            {errors.email && <p className="error">{errors.email.message}</p>}
-            {errors.password && (
-              <p className="error">{errors.password.message}</p>
-            )}
-          </div>
-          <div className="formButtons">
-            <button type="submit">Создать аккаунт</button>
+              <p
+                className="showPassword"
+                onClick={() => setShowPassword((prev) => !prev)}
+              >
+                {showPassword ? "Скрыть пароль" : "Показать пароль"}
+              </p>
+            </div>
+            <div className="formErrors">
+              {errors.username && (
+                <p className="error">{errors.username.message}</p>
+              )}
+              {errors.email && <p className="error">{errors.email.message}</p>}
+              {errors.password && (
+                <p className="error">{errors.password.message}</p>
+              )}
+            </div>
           </div>
 
-          <div className="formPolitic">
-            <p>
-              Нажимая кнопку <strong>создать аккаунт</strong> вы соглашаетесь с
-              политикой конфиденциальности{" "}
-            </p>
+          <div className="bot">
+            <div className="formButtons">
+              <button type="submit">Создать аккаунт</button>
+            </div>
+
+            <div className="formPolitic">
+              <p>
+                Нажимая кнопку <strong>создать аккаунт</strong> вы соглашаетесь
+                с политикой конфиденциальности{" "}
+              </p>
+            </div>
           </div>
         </form>
       </div>

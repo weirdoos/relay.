@@ -1,0 +1,33 @@
+.Whatsnew {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  color: var(--text-primary);
+  background-color: transparent;
+  border: 1px solid;
+  border-color: var(--border-primary);
+  border-radius: 20px;
+}
+
+.icon-text {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+#whats-new-input {
+  flex: 1;
+  width: 100%;
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+}
+
+.publishBtn {
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  font-size: 16px;
+  font-weight: 700;
+}
