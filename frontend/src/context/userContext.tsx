@@ -1,38 +1,62 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import type { AuthContextType, User } from "../types/Auth.types";
-import { setAuthHandler } from "../Features/api/app.api";
+import { RefreshClient, setAuthHandler } from "../Features/api/app.api";
 
-const AuthContex = createContext<AuthContextType | null>(null);
+const AuthContext = createContext<AuthContextType | null>(null);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [accessToken, setAccessToken] = useState<string | null>(null);
   const [user, setUser] = useState<User | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isLogged, setIsLogged] = useState<boolean | null>(null);
+
+  const accessTokenRef = useRef<string | null>(null);
+
+  function updateAccessToken(token: string | null) {
+    accessTokenRef.current = token;
+    setAccessToken(token);
+  }
+
+  setAuthHandler(() => accessTokenRef.current, updateAccessToken);
 
   useEffect(() => {
-    setIsLoading(true);
-    setAuthHandler(() => accessToken, setAccessToken);
-    setIsLoading(false);
-  }, [accessToken]);
+    async function init() {
+      try {
+        const response = await RefreshClient.post<string | null>(
+          "/auth/refresh",
+        );
+        updateAccessToken(response.data);
+        setIsLogged(response.data !== null);
+      } catch {
+        updateAccessToken(null);
+        setIsLogged(false);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+
+    init();
+  }, []);
 
   return (
-    <AuthContex.Provider
+    <AuthContext.Provider
       value={{
         accessToken,
-        setAccessToken,
+        setAccessToken: updateAccessToken,
         user,
         setUser,
         isLoading,
         setIsLoading,
+        isLogged,
       }}
     >
       {children}
-    </AuthContex.Provider>
+    </AuthContext.Provider>
   );
 }
 
 export function useAuth() {
-  const ctx = useContext(AuthContex);
+  const ctx = useContext(AuthContext);
 
   if (!ctx) throw new Error("хук должен быть внутри провайдера: authContext");
 

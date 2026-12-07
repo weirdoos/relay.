@@ -11,11 +11,12 @@ export type LoginForm = {
 
 export interface AuthContextType {
   accessToken: string | null;
-  setAccessToken: React.Dispatch<React.SetStateAction<string | null>>;
+  setAccessToken: (token: string | null) => void;
   user: User | null;
   setUser: React.Dispatch<React.SetStateAction<User | null>>;
   isLoading: boolean;
   setIsLoading: React.Dispatch<React.SetStateAction<boolean>>;
+  isLogged: boolean | null;
 }
 
 export interface User {

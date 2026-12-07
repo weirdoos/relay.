@@ -55,7 +55,7 @@ ApiClient.interceptors.response.use(
       try {
         const response = await RefreshClient.post("/auth/refresh");
 
-        const newAccessToken = response.data.accessToken;
+        const newAccessToken = response.data;
 
         updateAccessToken(newAccessToken);
 

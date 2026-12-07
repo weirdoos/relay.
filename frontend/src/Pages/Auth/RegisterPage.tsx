@@ -22,7 +22,7 @@ const RegisterPage = () => {
     const response = await registration(data);
     setAccessToken(response.accessToken);
     console.log(accessToken);
-    if (accessToken !== null) {
+    if (response.data !== null) {
       navigate("/feed");
     } else {
       throw new Error("Что-то пошло не так");

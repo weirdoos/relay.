@@ -9,11 +9,12 @@ const FeedPage = () => {
     setUser(response.data);
   }
 
-  if (isLoading === true) return <h1 className="loading">Загрузка...</h1>;
-
   useEffect(() => {
     getMe();
   }, []);
+  if (isLoading === true) {
+    return <h1 className="loading">Загрузка...</h1>;
+  }
   return (
     <div>
       FeedPage {accessToken} {user?.username}

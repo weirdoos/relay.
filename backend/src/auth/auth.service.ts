@@ -77,7 +77,7 @@ export class AuthService {
     await this.setRefreshTokenCookie(id, refreshToken);
     await this.setCookie(res, refreshToken);
 
-    return { accessToken };
+    return accessToken;
   }
 
   async generateTokens(userId: string) {

@@ -1,11 +1,15 @@
 import { useForm } from "react-hook-form";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./Auth.css";
 import { useState } from "react";
 import type { LoginForm } from "../../types/Auth.types";
+import { login } from "../../Features/auth/login";
+import { useAuth } from "../../context/userContext";
 
 const RegisterPage = () => {
   const [showPassword, setShowPassword] = useState(false);
+  const { setAccessToken, accessToken } = useAuth();
+  const navigate = useNavigate();
 
   const {
     register,
@@ -13,9 +17,16 @@ const RegisterPage = () => {
     formState: { errors },
   } = useForm<LoginForm>();
 
-  const onSubmit = (data: LoginForm) => {
-    console.log(data);
-  };
+  async function onSubmit(data: LoginForm) {
+    const response = await login(data);
+    setAccessToken(response.accessToken);
+    console.log(accessToken);
+    if (response.data !== null) {
+      navigate("/feed");
+    } else {
+      throw new Error("Что-то пошло не так");
+    }
+  }
 
   return (
     <div className="bg">
