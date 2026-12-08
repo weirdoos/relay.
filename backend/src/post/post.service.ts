@@ -22,7 +22,20 @@ export class PostService {
     return await this.prisma.post.findMany({
       where: { authorId: userId },
       include: {
-        comments: { include: { author: { select: { username: true } } } },
+        author: {
+          select: {
+            username: true,
+            email: true,
+            avatarUrl: true,
+          },
+        },
+        comments: {
+          include: {
+            author: {
+              select: { username: true, email: true, avatarUrl: true },
+            },
+          },
+        },
         _count: { select: { comments: true, likes: true } },
       },
     });
@@ -32,7 +45,20 @@ export class PostService {
     return await this.prisma.post.findUnique({
       where: { id },
       include: {
-        comments: { include: { author: { select: { username: true } } } },
+        author: {
+          select: {
+            username: true,
+            email: true,
+            avatarUrl: true,
+          },
+        },
+        comments: {
+          include: {
+            author: {
+              select: { username: true },
+            },
+          },
+        },
         _count: { select: { comments: true, likes: true } },
       },
     });

@@ -1,10 +1,10 @@
 import Avatar from "../Avatar";
 import "./WhatsNew.css";
-const WhatsNew = () => {
+const WhatsNew = ({ url, id }: { url: string | undefined; id: string }) => {
   return (
     <div className="Whatsnew">
       <div className="icon-text">
-        <Avatar />
+        <Avatar avatarUrl={url} id={id} />
         <input
           className="input"
           type="text"

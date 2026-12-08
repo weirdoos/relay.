@@ -1,4 +1,26 @@
 .avatar {
   width: 50px;
-  border: 50%;
+  height: 50px;
+  border-radius: 50%;
+}
+
+.iconContainer {
+  background-color: var(--bg-primary);
+  width: 55px;
+  height: 55px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+}
+
+.MayInterestsArtist {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid;
+  gap: 10px;
+  border-color: var(--border-primary);
+  border-radius: 20px;
+  width: 100%;
 }

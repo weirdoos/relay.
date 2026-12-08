@@ -19,7 +19,7 @@ const AuthContext = createContext<AuthContextType | null>(null);
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [accessToken, setAccessToken] = useState<string | null>(null);
   const [user, setUser] = useState<User | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+
   const [isLogged, setIsLogged] = useState<boolean | null>(null);
   const accessTokenRef = useRef<string | null>(null);
 
@@ -42,7 +42,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         updateAccessToken(null);
         setIsLogged(false);
       } finally {
-        setIsLoading(false);
       }
     }
 
@@ -52,22 +51,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!accessToken) {
       setUser(null);
-      setIsLoading(false);
+
       console.log(accessToken);
       return;
     }
 
     async function getUser() {
       try {
-        setIsLoading(true);
-
         const response = await ApiClient.get("/user/me");
 
         setUser(response.data);
       } catch (error) {
         console.error(error);
       } finally {
-        setIsLoading(false);
       }
     }
 
@@ -82,7 +78,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   async function registrationHandle(data: RegistrationForm) {
     const response = await registration(data);
     updateAccessToken(response);
-    setIsLoading(true);
 
     if (response.data !== null) {
       setIsLogged(true);
@@ -96,7 +91,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const response = await login(data);
     updateAccessToken(response);
     console.log(response.data);
-    setIsLoading(true);
+
     if (response.data !== null) {
       setIsLogged(true);
       return true;
@@ -112,8 +107,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setAccessToken: updateAccessToken,
         user,
         setUser,
-        isLoading,
-        setIsLoading,
+
         isLogged,
         logoutHandle,
         registrationHandle,

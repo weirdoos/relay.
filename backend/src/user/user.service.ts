@@ -5,10 +5,14 @@ import {
 } from '@nestjs/common';
 import { UpdateUserDto } from './dto/update-user.dto.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { PostService } from '../post/post.service.js';
 
 @Injectable()
 export class UserService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly postService: PostService,
+  ) {}
 
   async create(username: string, password: string, email: string) {
     const exist = await this.prisma.user.findUnique({ where: { email } });
@@ -24,6 +28,20 @@ export class UserService {
       },
     });
     return user;
+  }
+
+  async getProfile(id: string) {
+    const user = await this.prisma.user.findUnique({
+      where: {
+        id,
+      },
+    });
+    if (!user) throw new NotFoundException('Такого пользователя не существует');
+    const { hashedPassword, refreshToken, ...profile } = user;
+
+    const posts = await this.postService.findAll(id);
+
+    return { profile, posts };
   }
 
   findAll() {

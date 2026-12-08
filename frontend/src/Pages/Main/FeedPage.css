@@ -1,13 +1,29 @@
 .feedContainer {
   display: flex;
+  height: 100%;
 }
 
 .mainSectionFeedPage {
   width: 65%;
+  height: 100%;
   padding: 0px 20px;
+  border-left: 1px solid;
+  border-right: 1px solid;
+  border-color: var(--border-primary);
 }
 
 .secondarySectionFeedPage {
+  position: fixed;
+  max-width: 25vw;
+  left: 70%;
   width: 35%;
   padding: 0px 20px;
+}
+
+.PostsContainer {
+  margin-top: 40px;
+  margin-bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }

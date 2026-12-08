@@ -6,9 +6,10 @@ import { JwtModule } from '@nestjs/jwt';
 import { JwtStrategy } from '../strategies/jwt.strategy.js';
 import { AccessGuard } from '../guards/access.guard.js';
 import { AuthService } from '../auth/auth.service.js';
+import { PostModule } from '../post/post.module.js';
 
 @Module({
-  imports: [PrismaModule, JwtModule.register({})],
+  imports: [PrismaModule, JwtModule.register({}), PostModule],
   controllers: [UserController],
   providers: [UserService, JwtStrategy, AccessGuard, AuthService],
   exports: [UserService],

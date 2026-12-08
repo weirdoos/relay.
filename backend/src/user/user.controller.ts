@@ -35,6 +35,11 @@ export class UserController {
     return this.userService.getMe(req.user!.userId);
   }
 
+  @Get('profile/:id')
+  getProfile(@Param('id') id: string) {
+    return this.userService.getProfile(id);
+  }
+
   @Patch('update/:id')
   @ApiOkResponse({
     description: 'Данные успешно обновлены',

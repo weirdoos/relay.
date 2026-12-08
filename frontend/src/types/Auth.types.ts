@@ -14,8 +14,7 @@ export interface AuthContextType {
   setAccessToken: (token: string | null) => void;
   user: User | null;
   setUser: React.Dispatch<React.SetStateAction<User | null>>;
-  isLoading: boolean;
-  setIsLoading: React.Dispatch<React.SetStateAction<boolean>>;
+
   isLogged: boolean | null;
   logoutHandle: () => Promise<void>;
   registrationHandle: (data: RegistrationForm) => Promise<boolean | null>;

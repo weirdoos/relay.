@@ -1,0 +1,243 @@
+.ProfilePageLoader {
+  padding: 20px;
+  border: 1px solid var(--border-primary);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.skelet {
+  background: linear-gradient(90deg, #252525 25%, #383838 50%, #252525 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.headerLoader {
+  display: flex;
+  flex-direction: column;
+}
+
+.backgroundLoader {
+  height: 200px;
+  border-radius: 15px;
+  position: relative;
+  background-color: #292929;
+}
+
+.avatarContainerLoader {
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background-color: var(--bg-primary);
+  position: absolute;
+  bottom: -100px;
+  left: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.avatarLoader {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+}
+
+.userDataLoader {
+  margin-top: 110px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.usernameLoader {
+  height: 25px;
+  width: 180px;
+  border-radius: 7px;
+}
+
+.ProfileButtonLoader {
+  height: 40px;
+  width: 180px;
+  border-radius: 10px;
+}
+
+.bioLoader {
+  height: 14px;
+  width: 55%;
+  border-radius: 6px;
+  margin-top: 20px;
+}
+
+.postContainerLoader {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.whatsNewLoader {
+  height: 75px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px;
+}
+
+.whatsNewAvatarLoader {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.whatsNewInputLoader {
+  height: 40px;
+  flex: 1;
+  border-radius: 20px;
+}
+
+.postsTitleLoader {
+  height: 22px;
+  width: 180px;
+  border-radius: 6px;
+}
+
+.postLoader {
+  border: 1px solid var(--border-primary);
+  border-radius: 15px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.postHeaderLoader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.img-userLoader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.imgLoader {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.postUsernameLoader {
+  width: 110px;
+  height: 13px;
+  border-radius: 6px;
+}
+
+.edit-buttonLoader {
+  width: 25px;
+  height: 25px;
+  border-radius: 6px;
+}
+
+.dataLoader {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.titleLoader {
+  height: 17px;
+  width: 45%;
+  border-radius: 6px;
+}
+
+.descriptionLoader {
+  height: 13px;
+  width: 95%;
+  border-radius: 6px;
+}
+
+.descriptionShortLoader {
+  height: 13px;
+  width: 65%;
+  border-radius: 6px;
+}
+
+.mediaLoader {
+  height: 220px;
+  width: 100%;
+  border-radius: 12px;
+}
+
+.actionsLoader {
+  display: flex;
+  gap: 20px;
+}
+
+.likeLoader,
+.commentLoader {
+  height: 20px;
+  width: 45px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skelet {
+    animation: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .ProfilePageLoader {
+    padding: 12px;
+  }
+
+  .backgroundLoader {
+    height: 150px;
+  }
+
+  .avatarContainerLoader {
+    width: 130px;
+    height: 130px;
+    left: 20px;
+    bottom: -65px;
+  }
+
+  .avatarLoader {
+    width: 122px;
+    height: 122px;
+  }
+
+  .userDataLoader {
+    margin-top: 80px;
+    flex-wrap: wrap;
+  }
+
+  .usernameLoader {
+    width: 120px;
+  }
+
+  .ProfileButtonLoader {
+    width: 140px;
+  }
+
+  .mediaLoader {
+    height: 160px;
+  }
+}

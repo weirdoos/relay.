@@ -8,10 +8,10 @@ const SideBar = () => {
   return (
     <div className="sidebar">
       <NavLink className="link" to="/feed">
-        <img className="icon" src="public/FeedIcon.png" alt="" />
+        <img className="icon" src="/FeedIcon.png" alt="" />
       </NavLink>
       <NavLink className="link" to="/search">
-        <img className="icon" src="public/SearchIcon.png" alt="" />
+        <img className="icon" src="/SearchIcon.png" alt="" />
       </NavLink>
 
       <button className="icon" id="createBtn" type="button">
@@ -19,12 +19,12 @@ const SideBar = () => {
       </button>
 
       <NavLink className="link" to={`/profile/${user?.id}`}>
-        <img className="icon" src="public/ProfileIcon.png" alt="" />
+        <img className="icon" src="/ProfileIcon.png" alt="" />
       </NavLink>
 
       <img
         className="icon btn"
-        src="public/LogoutIcon.png"
+        src="/LogoutIcon.png"
         alt=""
         onClick={logoutHandle}
       />

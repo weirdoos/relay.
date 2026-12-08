@@ -1,0 +1,52 @@
+.PostContainer {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid;
+  border-color: var(--border-primary);
+  border-radius: 20px;
+  width: 100%;
+}
+
+.img-user {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+}
+
+.data {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.actions {
+  display: flex;
+  gap: 20px;
+}
+
+.moreBtn {
+  background-color: transparent;
+  border: none;
+}
+
+.media {
+  padding: 10px 0px;
+}
+
+.PostImg {
+  border-radius: 20px;
+  cursor: pointer;
+  transition: var(--transition-fast);
+
+  &:hover {
+    transform: scale(105%);
+  }
+}

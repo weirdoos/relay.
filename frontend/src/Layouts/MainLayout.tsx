@@ -20,6 +20,9 @@ const MainLayout = () => {
 
   return (
     <div className="app-layout">
+      <div className="logo">
+        <img src="/favicon.png" alt="relay." />
+      </div>
       <SideBar />
       <main>
         <Outlet />

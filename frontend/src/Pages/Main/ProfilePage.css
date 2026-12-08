@@ -1,0 +1,78 @@
+.ProfilePage {
+  padding: 20px;
+  background-color: transparent;
+  border: 1px solid;
+  border-color: var(--border-primary);
+  border-radius: 20px;
+}
+
+.background {
+  background-color: rgb(68, 68, 68);
+  height: 200px;
+  border-radius: 15px;
+  position: relative;
+}
+
+.avatarContainer {
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background-color: var(--bg-primary);
+  position: absolute;
+  bottom: -100px;
+  left: 50px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ProfileAvatar {
+  display: flex;
+  object-fit: cover;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: var(--transition-fast);
+
+  &:hover {
+    transform: scale(110%);
+    transform: rotate(20deg);
+  }
+}
+.userData {
+  margin-top: 100px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.postContainer {
+  margin-top: 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.postContainer h1 {
+  font-weight: 500;
+}
+
+.ProfileButton {
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  font-weight: 600;
+  transition: var(--transition-fast);
+
+  &:hover {
+    transform: scale(105%);
+  }
+}
+
+.bio {
+  color: var(--text-secondary);
+  font-weight: 300;
+}
