@@ -5,7 +5,7 @@ import { useEffect } from "react";
 import SideBar from "../Components/SideBar/SideBar";
 
 const MainLayout = () => {
-  const { isLogged, isLoading } = useAuth();
+  const { isLogged } = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -13,10 +13,6 @@ const MainLayout = () => {
       navigate("/login");
     }
   }, [isLogged]);
-
-  if (isLoading === true) {
-    return <h1 className="loading">Загрузка...</h1>;
-  }
 
   return (
     <div className="app-layout">

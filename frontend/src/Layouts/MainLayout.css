@@ -1,7 +1,7 @@
 .app-layout {
   width: 100%;
   min-height: 100vh;
-  padding: 20px 100px 20px 300px;
+  padding: 20px 30% 20px 30%;
   overflow-wrap: anywhere;
   overflow-y: hidden;
 }

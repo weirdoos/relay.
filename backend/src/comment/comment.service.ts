@@ -44,7 +44,11 @@ export class CommentService {
   async findAllComments(postId: string) {
     return await this.prisma.comment.findMany({
       where: { postId },
-      include: { likes: true, _count: { select: { likes: true } } },
+      include: {
+        author: { select: { username: true, id: true, avatarUrl: true } },
+        likes: true,
+        _count: { select: { likes: true } },
+      },
       orderBy: { createdAt: 'desc' },
     });
   }

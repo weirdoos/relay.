@@ -16,12 +16,17 @@
   font-weight: 800;
 }
 
-header {
+.description {
+  font-weight: 300;
+}
+
+.headerCard {
   display: flex;
   justify-content: space-between;
 }
 
 .data {
+  margin-top: 10px;
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -48,5 +53,30 @@ header {
 
   &:hover {
     transform: scale(105%);
+  }
+}
+
+.like {
+  display: flex;
+  gap: 5px;
+}
+
+.comment {
+  display: flex;
+  gap: 5px;
+}
+
+.actionBtn {
+  background-color: transparent;
+  border: none;
+}
+
+.action {
+  padding: 5px;
+  cursor: pointer;
+  border-radius: 10px;
+
+  &:hover {
+    background-color: var(--bg-hover);
   }
 }
